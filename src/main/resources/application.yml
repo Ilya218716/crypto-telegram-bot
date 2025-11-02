@@ -1,21 +1,39 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cryptobot_db
+    username: postgres
+    password: att2304
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
 telegram:
   bot:
-#    не вписывайте данные, так как можете отправить в публичный репозиторий
-#    используйте переменные среды для установки значений
-    username: ${BOT_NAME}
-    token: ${BOT_TOKEN}
+    username: ${BOT_NAME:test_bot}  # значение по умолчанию
+    token: ${BOT_TOKEN:test_token}  # значение по умолчанию
     notify:
       delay:
-        value: 10
+        value: 2  # Проверять каждые 2 минуты
         unit: MINUTES
 
 binance:
   api:
     getPrice: https://api.binance.com/api/v3/avgPrice?symbol=BTCUSDT
 
-db:
-  driver:
-    name: org.postgresql.Driver
-  url: jdbc:postgresql://localhost:5432/db
-  user: root
-  password: root
+# Добавляем настройку для минимального интервала между уведомлениями
+notification:
+  cooldown:
+    minutes: 10  # Не отправлять уведомления чаще чем раз в 10 минут
+
+# Добавляем логирование для отладки
+logging:
+  level:
+    com.skillbox.cryptobot: INFO
+    org.hibernate.SQL: DEBUG
+    org.springframework.jdbc: DEBUG
